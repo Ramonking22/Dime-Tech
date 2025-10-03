@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DimeTech Hub - Contact</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+  <header style="background:#F1FAEE;box-shadow:0 2px 8px rgba(29,53,87,0.04);">
+    <div class="container">
+      <nav>
+        <a href="index.html"><img src="images/Home -/Ddime logo (2).png" alt="DimeTech Hub Logo" class="site-logo"></a>
+        <span class="menu-toggle"><i data-feather="menu"></i></span>
+        <ul>
+          <li><a href="services.html"><i data-feather="briefcase"></i> Services</a></li>
+          <li><a href="projects.html"><i data-feather="layers"></i> Projects</a></li>
+          <li><a href="partners.html"><i data-feather="users"></i> Network Partners</a></li>
+          <li><a href="about.html"><i data-feather="info"></i> About</a></li>
+          <li><a href="contact.html"><i data-feather="mail"></i> Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="section-margin">
+      <h1>Let's Talk</h1>
+      <p>Have some big idea or brand to develop and need help? Then reach out we’d love to hear about your project and provide help</p>
+      <div class="grid grid-2">
+        <div>
+          <h2>Address</h2>
+          <h3>Lagos Office</h3>
+          <p>10th Floor, Tinuola.<br>39, Amuyo Rd, Offa, Kwara, Nigeria.</p>
+          
+          <h3>Email</h3>
+          <p>dimetechacademy@gmail.com</p>
+          <h3>Socials</h3>
+          <p>
+            <a href="#">Instagram</a> |
+            <a href="#">Twitter</a> |
+            <a href="#">LinkedIn</a> |
+            <a href="#">YouTube</a>
+          </p>
+        </div>
+        <div>
+          <!-- Update the form to use Formspree for submission -->
+          <div id="form-success" style="display:none; color:#2A9D8F; margin-top:1rem; font-weight:600;">
+            Thank you! Your message has been sent successfully.
+          </div>
+          <form class="contact-form" id="contactForm" action="https://formspree.io/f/mblkqyrn" method="POST">
+            <label for="name">Name</label><br>
+            <input type="text" id="name" name="name" class="input-full" required>
+            <label for="email">Email</label><br>
+            <input type="email" id="email" name="email" class="input-full" required>
+            <label for="service">Service</label><br>
+            <select id="service" name="service" class="input-full" required>
+              <option value="">---------</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Design & Development">Design & Development</option>
+              <option value="E-commerce">E-commerce</option>
+            </select>
+            <label for="message">Message</label><br>
+            <textarea id="message" name="message" class="input-full" required></textarea>
+            <button type="submit" class="btn btn-full">Submit</button>
+          </form>
+          <script>
+            document.addEventListener("DOMContentLoaded", function() {
+              const form = document.getElementById('contactForm');
+              const successDiv = document.getElementById('form-success');
+              form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const data = new FormData(form);
+                fetch(form.action, {
+                  method: "POST",
+                  body: data,
+                  headers: {
+                    'Accept': 'application/json'
+                  }
+                }).then(response => {
+                  if (response.ok) {
+                    form.reset();
+                    successDiv.style.display = "block";
+                  } else {
+                    response.json().then(data => {
+                      successDiv.textContent = data.error || "Oops! There was a problem.";
+                      successDiv.style.display = "block";
+                    });
+                  }
+                }).catch(() => {
+                  successDiv.textContent = "Oops! There was a problem.";
+                  successDiv.style.display = "block";
+                });
+              });
+            });
+          </script>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <footer style="background:#F1FAEE;color:#457B9D;">
+      Copyright © 2019 -2025 DimeTech Hub | Designed by the DimeTech Hub Team
+    </footer>
+  </footer>
+  <script src="script.js"></script>
+  <script>
+    feather.replace();
+  </script>
+</body>
+</html>
